@@ -1,0 +1,14 @@
+defaults:
+  - base
+  - _self_
+
+exp_name: unidc_test
+
+model:
+  ckpt_path: checkpoints/unidc.pth
+
+trainer:
+  mode: test
+  devices: [0]
+  cpu: false
+  save_image: true

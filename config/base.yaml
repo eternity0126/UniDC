@@ -1,0 +1,49 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+exp_name: unidc
+
+model:
+  ckpt_path: null
+  compressor:
+    bottleneck_channels: 32
+    channels: 128
+  generator:
+    lora_rank: 32
+  rate:
+    lmbda_range: [1, 32]
+    val_lmbda: [1, 5, 32]
+    test_lmbda: [1, 2, 4, 8, 16, 32]
+  loss:
+    w_distortion: 1.0
+    w_lpips_alex: 0.0
+    w_dists: 0.0
+    w_gan: 0.0
+
+data:
+  batch_size: 4
+  num_workers: 4
+  train: null
+  val: null
+  test:
+    - { root: dataset/Kodak, padding: 0 }
+    - { root: dataset/CLIC2020_professional_test, padding: 128 }
+    - { root: dataset/DIV2K_val, padding: 128 }
+
+trainer:
+  mode: train
+  steps: 500_000
+  val_interval: 1
+  precision: "32"
+  lr_g: 1e-4
+  lr_d: 2e-5
+  devices: [0]
+  cpu: false
+  save_image: false
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

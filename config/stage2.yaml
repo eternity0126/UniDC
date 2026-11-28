@@ -1,0 +1,32 @@
+defaults:
+  - base
+  - _self_
+
+exp_name: unidc_stage2
+
+model:
+  ckpt_path: experiments/unidc_stage1/checkpoints/last.ckpt
+  loss:
+    w_distortion: 1.0
+    w_lpips_alex: 1.0
+    w_dists: 0.5
+    w_gan: 0.1
+
+data:
+  train:
+    roots:
+      - dataset/DF2K
+      - dataset/DIV2K_train
+      - dataset/LSDIR
+      - dataset/CLIC2020_professional_train
+    min_size: 768
+    crop_size: 768
+  val:
+    root: dataset/Kodak
+
+trainer:
+  mode: train
+  lr_g: 5e-5
+  lr_d: 2e-5
+  devices: [0, 1, 2, 3]
+  save_image: true

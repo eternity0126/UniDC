@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions / build artifacts
+*.so
+*.pyd
+*.dll
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Project runtime directories
+experiments/
+cache/
+dataset/
+checkpoints/
+logs/
+*.log
+outputs/
+multirun/
+lightning_logs/
+wandb/
+
+# Environments & IDEs
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
